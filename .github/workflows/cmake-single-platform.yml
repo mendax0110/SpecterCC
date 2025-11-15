@@ -1,0 +1,64 @@
+name: SpecterCC Build and Example Tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+env:
+  BUILD_TYPE: Release
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install dependencies
+      run: sudo apt-get update && sudo apt-get install -y cmake g++
+
+    - name: Configure CMake
+      run: cmake -B build -DCMAKE_BUILD_TYPE=${BUILD_TYPE}
+
+    - name: Build SpecterCC
+      run: cmake --build build --config ${BUILD_TYPE}
+
+    - name: Run example programs (SpecterCC demo)
+      run: |
+        echo "======================================"
+        echo "SpecterCC Compiler Demo"
+        echo "======================================"
+        echo
+
+        # Fail if no examples exist
+        shopt -s nullglob
+
+        for example in examples/*.spc; do
+          name=$(basename "$example" .spc)
+
+          echo "--- Compiling: $name ---"
+          echo "Source:"
+          cat "$example"
+          echo
+
+          echo "Compiling to executable..."
+          ./build/spectercc "$example" -o "/tmp/$name"
+
+          echo "Executing..."
+          "/tmp/$name"
+          result=$?
+
+          echo "Program returned: $result"
+          echo "======================================"
+          echo
+
+          # Cause GitHub Actions to fail if program returns non-zero
+          if [ $result -ne 0 ]; then
+            echo "[ERRO] Example '$name' failed with exit code $result"
+            exit 1
+          fi
+        done
+
+        echo "Demo complete!"
