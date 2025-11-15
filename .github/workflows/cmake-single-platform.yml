@@ -26,6 +26,7 @@ jobs:
       run: cmake --build build --config ${BUILD_TYPE}
 
     - name: Run example programs (SpecterCC demo)
+      shell: bash
       run: |
         echo "======================================"
         echo "SpecterCC Compiler Demo (CI)"
@@ -46,13 +47,17 @@ jobs:
           ./build/spectercc "$example" -o "/tmp/$name"
 
           echo "Executing..."
-          "/tmp/$name" || true
+
+          set +e
+          "/tmp/$name"
           result=$?
+          set -e
 
           echo "Program returned: $result"
           echo "======================================"
           echo
 
+          # Detect crashes
           if [ $result -gt 128 ]; then
             echo "[ERROR] Example '$name' crashed with exit code $result"
             exit 1
