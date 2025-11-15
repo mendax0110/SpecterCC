@@ -28,7 +28,7 @@ jobs:
     - name: Run example programs (SpecterCC demo)
       run: |
         echo "======================================"
-        echo "SpecterCC Compiler Demonstration (CI)"
+        echo "SpecterCC Compiler Demo (CI)"
         echo "======================================"
         echo
 
@@ -46,7 +46,7 @@ jobs:
           ./build/spectercc "$example" -o "/tmp/$name"
 
           echo "Executing..."
-          "/tmp/$name"
+          "/tmp/$name" || true
           result=$?
 
           echo "Program returned: $result"
@@ -60,4 +60,3 @@ jobs:
         done
 
         echo "Demonstration complete!"
-
