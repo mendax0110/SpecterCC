@@ -1,0 +1,15 @@
+build/
+out.s
+*.o
+*.s
+*.out
+.vscode/
+.idea/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+spectercc
+*.swp
+*.swo
+*~
