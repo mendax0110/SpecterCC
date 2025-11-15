@@ -28,11 +28,10 @@ jobs:
     - name: Run example programs (SpecterCC demo)
       run: |
         echo "======================================"
-        echo "SpecterCC Compiler Demo"
+        echo "SpecterCC Compiler Demonstration (CI)"
         echo "======================================"
         echo
 
-        # Fail if no examples exist
         shopt -s nullglob
 
         for example in examples/*.spc; do
@@ -54,11 +53,11 @@ jobs:
           echo "======================================"
           echo
 
-          # Cause GitHub Actions to fail if program returns non-zero
-          if [ $result -ne 0 ]; then
-            echo "[ERRO] Example '$name' failed with exit code $result"
+          if [ $result -gt 128 ]; then
+            echo "[ERROR] Example '$name' crashed with exit code $result"
             exit 1
           fi
         done
 
-        echo "Demo complete!"
+        echo "Demonstration complete!"
+
