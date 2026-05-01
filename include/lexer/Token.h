@@ -2,6 +2,7 @@
 #define SPECTER_LEXER_TOKEN_H
 
 #include <string>
+#include <utility>
 #include <utils/SourceLocation.h>
 
 namespace specter
@@ -71,10 +72,10 @@ namespace specter
         std::string lexeme;
         SourceLocation location;
 
-        Token(const TokenType t, const std::string& lex, const SourceLocation& loc)
+        Token(const TokenType t, std::string lex, SourceLocation loc)
             : type(t)
-            , lexeme(lex)
-            , location(loc)
+            , lexeme(std::move(lex))
+            , location(std::move(loc))
         {
 
         }

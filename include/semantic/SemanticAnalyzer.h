@@ -23,8 +23,8 @@ namespace specter
 
         bool analyze(const Program* program);
 
-        bool hasErrors() const { return hasErrors_; }
-        const std::vector<std::string>& getErrors() const { return errors_; }
+        [[nodiscard]] bool hasErrors() const { return hasErrors_; }
+        [[nodiscard]] const std::vector<std::string>& getErrors() const { return errors_; }
 
     private:
         void analyzeFunction(const FunctionDecl* func);

@@ -1,4 +1,5 @@
 #include <semantic/SemanticAnalyzer.h>
+#include <memory>
 #include <sstream>
 
 using namespace specter;
@@ -121,7 +122,7 @@ void SemanticAnalyzer::analyzeExpression(Expression* expr)
         }
         else
         {
-            varRef->type.reset(new BasicTypeNode(*dynamic_cast<BasicTypeNode*>(sym->type)));
+            varRef->type = std::make_unique<BasicTypeNode>(*dynamic_cast<BasicTypeNode*>(sym->type));
         }
     }
     else if (auto* binExpr = dynamic_cast<BinaryExpression*>(expr))
@@ -144,11 +145,11 @@ void SemanticAnalyzer::analyzeExpression(Expression* expr)
             }
             else if (binExpr->op == BinaryOp::ASSIGN)
             {
-                binExpr->type.reset(new BasicTypeNode(*dynamic_cast<BasicTypeNode*>(binExpr->right->type.get())));
+                binExpr->type = std::make_unique<BasicTypeNode>(*dynamic_cast<BasicTypeNode*>(binExpr->right->type.get()));
             }
             else
             {
-                binExpr->type.reset(new BasicTypeNode(*dynamic_cast<BasicTypeNode*>(binExpr->left->type.get())));
+                binExpr->type = std::make_unique<BasicTypeNode>(*dynamic_cast<BasicTypeNode*>(binExpr->left->type.get()));
             }
         }
     }
@@ -164,7 +165,7 @@ void SemanticAnalyzer::analyzeExpression(Expression* expr)
             }
             else
             {
-                unExpr->type.reset(new BasicTypeNode(*dynamic_cast<BasicTypeNode*>(unExpr->operand->type.get())));
+                unExpr->type = std::make_unique<BasicTypeNode>(*dynamic_cast<BasicTypeNode*>(unExpr->operand->type.get()));
             }
         }
     }
@@ -189,7 +190,7 @@ void SemanticAnalyzer::analyzeExpression(Expression* expr)
                 analyzeExpression(callExpr->arguments[i].get());
             }
             
-            callExpr->type.reset(new BasicTypeNode(*dynamic_cast<BasicTypeNode*>(func->returnType.get())));
+            callExpr->type = std::make_unique<BasicTypeNode>(*dynamic_cast<BasicTypeNode*>(func->returnType.get()));
         }
     }
 }

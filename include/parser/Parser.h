@@ -16,8 +16,8 @@ namespace specter
 
         std::unique_ptr<Program> parse();
 
-        bool hasErrors() const { return hasErrors_; }
-        const std::vector<std::string>& getErrors() const { return errors_; }
+        [[nodiscard]] bool hasErrors() const { return hasErrors_; }
+        [[nodiscard]] const std::vector<std::string>& getErrors() const { return errors_; }
 
     private:
         std::unique_ptr<FunctionDecl> parseFunctionDecl();
@@ -42,12 +42,12 @@ namespace specter
 
         std::unique_ptr<Type> parseType();
 
-        const Token& peek() const;
-        const Token& peekNext() const;
-        const Token& previous() const;
-        bool isAtEnd() const;
+        [[nodiscard]] const Token& peek() const;
+        [[nodiscard]] const Token& peekNext() const;
+        [[nodiscard]] const Token& previous() const;
+        [[nodiscard]] bool isAtEnd() const;
         const Token& advance();
-        bool check(TokenType type) const;
+        [[nodiscard]] bool check(TokenType type) const;
         bool match(TokenType type);
         bool match(const std::vector<TokenType>& types);
         const Token& consume(TokenType type, const std::string& message);

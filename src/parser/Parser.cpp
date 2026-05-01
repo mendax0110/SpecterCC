@@ -486,8 +486,8 @@ std::unique_ptr<Expression> Parser::parseCallExpression(const std::unique_ptr<Ex
         return nullptr;
     }
 
-    auto funcRef = static_cast<VariableRef*>(callee.get());
-    std::string funcName = funcRef->name.c_str();
+    auto funcRef = dynamic_cast<VariableRef*>(callee.get());
+    std::string funcName = funcRef->name;
     SourceLocation loc = callee->location;
     std::vector<std::unique_ptr<Expression>> args;
     if (!check(TokenType::RIGHT_PAREN))

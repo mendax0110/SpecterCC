@@ -29,9 +29,9 @@ namespace specter
     public:
         explicit BasicTypeNode(const BasicType type) : type_(type) {}
 
-        BasicType getBasicType() const { return type_; }
+        [[nodiscard]] BasicType getBasicType() const { return type_; }
 
-        std::string toString() const override;
+        [[nodiscard]] std::string toString() const override;
         bool equals(const Type* other) const override;
 
     private:

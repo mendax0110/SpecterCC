@@ -11,29 +11,29 @@ namespace specter
     class Lexer
     {
     public:
-        explicit Lexer(const std::string& source, const std::string& filename = "");
+        explicit Lexer(std::string  source, std::string  filename = "");
 
         std::vector<Token> tokenize();
 
-        bool hasErrors() const { return hasErrors_; }
-        const std::vector<std::string>& getErrors() const { return errors_; }
+        [[nodiscard]] bool hasErrors() const { return hasErrors_; }
+        [[nodiscard]] const std::vector<std::string>& getErrors() const { return errors_; }
 
     private:
         Token nextToken();
 
-        char peek() const;
-        char peekNext() const;
+        [[nodiscard]] char peek() const;
+        [[nodiscard]] char peekNext() const;
         char advance();
 
-        bool isAtEnd() const;
+        [[nodiscard]] bool isAtEnd() const;
         bool match(char expected);
 
         void skipWhitespace();
         void skipComment();
         void skipPreprocessor();
 
-        Token makeToken(TokenType type) const;
-        Token makeToken(TokenType type, const std::string& lexeme) const;
+        [[nodiscard]] Token makeToken(TokenType type) const;
+        [[nodiscard]] Token makeToken(TokenType type, const std::string& lexeme) const;
 
         Token identifier();
         Token number();

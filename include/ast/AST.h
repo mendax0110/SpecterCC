@@ -4,6 +4,7 @@
 #include <ast/Type.h>
 #include <utils/SourceLocation.h>
 #include <memory>
+#include <utility>
 #include <vector>
 #include <string>
 
@@ -30,7 +31,7 @@ namespace specter
         SourceLocation location;
 
     protected:
-        explicit ASTNode(const SourceLocation& loc) : location(loc) {}
+        explicit ASTNode(SourceLocation  loc) : location(std::move(loc)) {}
     };
 
     class Expression : public ASTNode
@@ -92,9 +93,9 @@ namespace specter
     public:
         std::string value;
 
-        StringLiteral(const std::string& val, const SourceLocation& loc)
+        StringLiteral(std::string  val, const SourceLocation& loc)
             : Expression(loc)
-            , value(val)
+            , value(std::move(val))
         {
 
         }
@@ -105,9 +106,9 @@ namespace specter
     public:
         std::string name;
 
-        VariableRef(const std::string& n, const SourceLocation& loc)
+        VariableRef(std::string  n, const SourceLocation& loc)
             : Expression(loc)
-            , name(n)
+            , name(std::move(n))
         {
 
         }
@@ -153,10 +154,9 @@ namespace specter
         std::string functionName;
         std::vector<std::unique_ptr<Expression>> arguments;
 
-        CallExpression(const std::string& name, std::vector<std::unique_ptr<Expression>> args,
-                       const SourceLocation& loc)
+        CallExpression(std::string  name, std::vector<std::unique_ptr<Expression>> args, const SourceLocation& loc)
             : Expression(loc)
-            , functionName(name)
+            , functionName(std::move(name))
             , arguments(std::move(args))
         {
 
@@ -170,11 +170,10 @@ namespace specter
         std::string name;
         std::unique_ptr<Expression> initializer;
 
-        VariableDecl(std::unique_ptr<Type> t, const std::string& n,
-                     std::unique_ptr<Expression> init, const SourceLocation& loc)
+        VariableDecl(std::unique_ptr<Type> t, std::string n, std::unique_ptr<Expression> init, const SourceLocation& loc)
             : Statement(loc)
             , type(std::move(t))
-            , name(n)
+            , name(std::move(n))
             , initializer(std::move(init))
         {
 
@@ -260,9 +259,9 @@ namespace specter
         std::unique_ptr<Type> type;
         std::string name;
 
-        Parameter(std::unique_ptr<Type> t, const std::string& n)
+        Parameter(std::unique_ptr<Type> t, std::string  n)
             : type(std::move(t))
-            , name(n)
+            , name(std::move(n))
         {
 
         }
@@ -276,12 +275,12 @@ namespace specter
         std::vector<std::unique_ptr<Parameter>> parameters;
         std::unique_ptr<BlockStatement> body;
 
-        FunctionDecl(std::unique_ptr<Type> retType, const std::string& n,
+        FunctionDecl(std::unique_ptr<Type> retType, std::string  n,
                      std::vector<std::unique_ptr<Parameter>> params,
                      std::unique_ptr<BlockStatement> b, const SourceLocation& loc)
             : ASTNode(loc)
             , returnType(std::move(retType))
-            , name(n)
+            , name(std::move(n))
             , parameters(std::move(params))
             , body(std::move(b))
         {

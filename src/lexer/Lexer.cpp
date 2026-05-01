@@ -2,12 +2,13 @@
 #include <cctype>
 #include <unordered_map>
 #include <sstream>
+#include <utility>
 
 using namespace specter;
 
-Lexer::Lexer(const std::string& source, const std::string& filename)
-    : source_(source)
-    , filename_(filename)
+Lexer::Lexer(std::string source, std::string filename)
+    : source_(std::move(source))
+    , filename_(std::move(filename))
     , current_(0)
     , line_(1)
     , column_(1)
@@ -187,12 +188,12 @@ void Lexer::skipPreprocessor()
 Token Lexer::makeToken(const TokenType type) const
 {
     const std::string lexeme = source_.substr(tokenStart_, current_ - tokenStart_);
-    return Token(type, lexeme, SourceLocation(filename_, line_, tokenStartColumn_));
+    return {type, lexeme, SourceLocation(filename_, line_, tokenStartColumn_)};
 }
 
 Token Lexer::makeToken(const TokenType type, const std::string& lexeme) const
 {
-    return Token(type, lexeme, SourceLocation(filename_, line_, tokenStartColumn_));
+    return {type, lexeme, SourceLocation(filename_, line_, tokenStartColumn_)};
 }
 
 Token Lexer::identifier()
